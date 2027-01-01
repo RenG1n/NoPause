@@ -2,14 +2,18 @@ name: Build NoPause
 
 on:
   push:
-    branches: [main, 'release/**']
+    branches: [main]
     tags: ['v*']
   pull_request:
-    branches: [main, 'release/**']
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: nopause-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -36,7 +40,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java 21
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -49,7 +53,17 @@ jobs:
 
       - name: Build mod
         working-directory: versions/${{ matrix.minecraft }}
-        run: gradle --no-daemon build
+        run: gradle --no-daemon clean build
+
+      - name: Verify mod JAR
+        shell: bash
+        run: |
+          set -euo pipefail
+          jar_file=$(find "versions/${{ matrix.minecraft }}/build/libs" -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' | head -n 1)
+          test -n "$jar_file"
+          jar tf "$jar_file" | grep -q 'fabric.mod.json'
+          jar tf "$jar_file" | grep -q 'nopause.mixins.json'
+          echo "Verified $jar_file"
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
@@ -59,11 +73,11 @@ jobs:
             versions/${{ matrix.minecraft }}/build/libs/*.jar
             !versions/${{ matrix.minecraft }}/build/libs/*-sources.jar
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
 
   release:
     name: Publish GitHub Release
-    if: startsWith(github.ref, 'refs/tags/v') || startsWith(github.ref, 'refs/heads/release/')
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -77,6 +91,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          tag_name: v1.0.0
-          name: NoPause v1.0.0
+          name: NoPause ${{ github.ref_name }}
           files: release-jars/*.jar
