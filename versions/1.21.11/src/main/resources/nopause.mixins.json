@@ -3,6 +3,7 @@
   "minVersion": "0.8",
   "package": "dev.rengin.nopause.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["MinecraftClientMixin"],
+  "client": ["MinecraftClientMixin",
+    "GameMenuScreenMixin"],
   "injectors": {"defaultRequire": 1}
 }
