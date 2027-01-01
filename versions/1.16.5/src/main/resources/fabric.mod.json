@@ -3,16 +3,25 @@
   "id": "nopause",
   "version": "${version}",
   "name": "NoPause",
-  "description": "Prevents Minecraft from pausing when its window loses focus.",
-  "authors": ["RenG1n"],
+  "description": "Keeps Minecraft running when its window loses focus.",
+  "authors": [
+    "RenG1n"
+  ],
   "contact": {
     "homepage": "https://github.com/RenG1n/NoPause",
     "sources": "https://github.com/RenG1n/NoPause"
   },
   "license": "MIT",
+  "icon": "assets/nopause/icon.png",
   "environment": "client",
-  "entrypoints": { "client": ["dev.rengin.nopause.NoPause"] },
-  "mixins": ["nopause.mixins.json"],
+  "entrypoints": {
+    "client": [
+      "dev.rengin.nopause.NoPause"
+    ]
+  },
+  "mixins": [
+    "nopause.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.14.0",
     "minecraft": "=1.16.5",
