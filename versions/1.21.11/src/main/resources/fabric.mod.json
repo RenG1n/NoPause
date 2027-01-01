@@ -8,7 +8,7 @@
   "contact": {"homepage": "https://github.com/RenG1n/NoPause", "sources": "https://github.com/RenG1n/NoPause"},
   "license": "MIT",
   "environment": "client",
-  "entrypoints": {},
+  "entrypoints": { "client": ["dev.rengin.nopause.NoPause"] },
   "mixins": ["nopause.mixins.json"],
   "depends": {"fabricloader": ">=0.14.0", "minecraft": "=1.21.11", "java": ">=21"}
 }
