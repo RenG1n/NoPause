@@ -1,5 +1,6 @@
 package dev.rengin.nopause.mixin;
 
+import dev.rengin.nopause.NoPauseConfig;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,10 +14,8 @@ public abstract class MinecraftClientMixin {
     @Shadow public Screen currentScreen;
 
     @Inject(method = "isPaused", at = @At("HEAD"), cancellable = true)
-    private void nopause$keepRunningWhenUnfocused(CallbackInfoReturnable<Boolean> cir) {
-        // Keep the game ticking when focus is lost, but leave the actual pause
-        // screen (opened with Esc) fully functional.
-        if (this.currentScreen == null) {
+    private void nopause$preventFocusPause(CallbackInfoReturnable<Boolean> cir) {
+        if (NoPauseConfig.isEnabled() && this.currentScreen == null) {
             cir.setReturnValue(false);
         }
     }
