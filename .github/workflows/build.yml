@@ -2,7 +2,7 @@ name: Build NoPause
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'release/**']
     tags: ['v*']
   pull_request:
     branches: [main]
@@ -77,7 +77,7 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || startsWith(github.ref, 'refs/heads/release/')
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -91,5 +91,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          name: NoPause ${{ github.ref_name }}
+          tag_name: v1.0.0
+          name: NoPause v1.0.0
           files: release-jars/*.jar
