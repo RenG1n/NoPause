@@ -1,0 +1,22 @@
+package dev.rengin.nopause.mixin;
+
+import dev.rengin.nopause.NoPauseConfig;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.screen.GameMenuScreen;
+import net.minecraft.client.gui.widget.ButtonWidget;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(GameMenuScreen.class)
+public abstract class GameMenuScreenMixin {
+    @Inject(method = "init", at = @At("TAIL"))
+    private void nopause$addToggleButton(CallbackInfo ci) {
+        GameMenuScreen screen = (GameMenuScreen) (Object) this;
+        screen.addDrawableChild(new ButtonWidget(8, this.height - 28, 120, 20, new net.minecraft.text.LiteralText("NoPause: " + (dev.rengin.nopause.NoPauseConfig.isEnabled() ? "ON" : "OFF")), button -> {
+            NoPauseConfig.toggle();
+            button.setMessage(new net.minecraft.text.LiteralText("NoPause: " + (dev.rengin.nopause.NoPauseConfig.isEnabled() ? "ON" : "OFF")));
+        }));
+    }
+}
