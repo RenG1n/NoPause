@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "nopause",
+  "version": "\u0024{version}",
+  "name": "NoPause",
+  "description": "Prevents Minecraft from pausing when its window loses focus.",
+  "authors": ["RenG1n"],
+  "contact": {
+    "homepage": "https://github.com/RenG1n/NoPause",
+    "sources": "https://github.com/RenG1n/NoPause"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {},
+  "mixins": ["nopause.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": "=1.18.2",
+    "java": ">=17"
+  }
+}
