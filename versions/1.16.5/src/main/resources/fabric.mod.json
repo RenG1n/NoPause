@@ -11,7 +11,7 @@
   },
   "license": "MIT",
   "environment": "client",
-  "entrypoints": {},
+  "entrypoints": { "client": ["dev.rengin.nopause.NoPause"] },
   "mixins": ["nopause.mixins.json"],
   "depends": {
     "fabricloader": ">=0.14.0",
