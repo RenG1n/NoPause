@@ -1,7 +1,7 @@
 package dev.rengin.nopause;
 
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.options.GameOptions;
+import net.minecraft.client.option.GameOptions;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
